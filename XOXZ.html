@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💙</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0b1f3a;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    font-family: 'Courier New', monospace;
+}
+
+/* fade */
+.page {
+    display: none;
+    height: 100vh;
+    position: relative;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.active {
+    display: block;
+    opacity: 1;
+}
+
+/* hearts (top → bottom) */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: pink;
+    font-size: 14px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* page 1 */
+.open-btn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+}
+
+/* page 2 */
+.center-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.date {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+}
+
+.yours {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 65px;
+    border-right: 2px solid white;
+}
+
+.click {
+    position: absolute;
+    bottom: 40px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* page 3 */
+.menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 80px;
+}
+
+.menu div {
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* back */
+.back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    cursor: pointer;
+}
+
+/* message */
+.message-text {
+    padding: 60px 30px;
+    text-align: left;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* songs */
+.playlist {
+    padding: 80px 30px;
+    text-align: left;
+    max-width: 700px;
+    margin: auto;
+}
+
+.song {
+    margin: 15px 0;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+}
+
+.song a {
+    color: white;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="typeSound" src="https://www.soundjay.com/mechanical/typewriter-key-1.mp3" volume="0.2"></audio>
+
+<!-- NOTE: replace this with your own file if you want exact song -->
+<audio id="bgMusic" loop src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b6c1c8c.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <div class="open-btn" onclick="openEnvelope()">click here to open 💗</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="date">April 24, 2026</div>
+
+    <div class="center-box">
+        <div id="typedYours" class="yours"></div>
+    </div>
+
+    <div class="click" onclick="goToMenu()">click here</div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="menu">
+        <div onclick="openMessage()">💌<br>Message</div>
+        <div onclick="openSongs()">💿<br>Songs</div>
+    </div>
+</div>
+
+<!-- MESSAGE -->
+<div id="messagePage" class="page">
+    <div class="back" onclick="goToMenu()">← back 💗</div>
+    <div id="typedMessage" class="message-text"></div>
+</div>
+
+<!-- SONGS -->
+<div id="songsPage" class="page">
+    <div class="back" onclick="goToMenu()">← back 💗</div>
+
+    <div class="playlist">
+        <h1>tan(ngi)</h1>
+        <p>for my Tristan Mathew</p>
+        <p>by enyahs</p>
+
+        <div class="song">
+            <a href="https://open.spotify.com/search/They%20Don%E2%80%99t%20Know%20About%20Us" target="_blank">
+            They Don’t Know About Us</a><br>
+            One Direction • 3:20
+        </div>
+
+        <div class="song">
+            <a href="https://open.spotify.com/track/6VsvKPJ4xjVNKpI8VVZ3SV" target="_blank">
+            Invisible String</a><br>
+            Taylor Swift • 4:12
+        </div>
+
+        <div class="song">
+            <a href="https://open.spotify.com/track/3XVBdLihbNbxUwZosxcGuJ" target="_blank">
+            It Might Be You</a><br>
+            Stephen Bishop • 4:18
+        </div>
+
+        <div class="song">
+            <a href="https://open.spotify.com/" target="_blank">
+            Wi$h Li$t</a><br>
+            Taylor Swift • 3:27
+        </div>
+
+        <div class="song">
+            <a href="https://open.spotify.com/track/5gA8G4o3xS0cC5bF2d7lP8" target="_blank">
+            Your Universe</a><br>
+            Rico Blanco • 3:58
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* navigation */
+function switchPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    setTimeout(() => {
+        document.getElementById(pageId).classList.add('active');
+    }, 100);
+}
+
+function openEnvelope() {
+    switchPage('page2');
+    typeYours();
+}
+
+function goToMenu() {
+    document.getElementById("bgMusic").pause();
+    switchPage('page3');
+}
+
+function openMessage() {
+    switchPage('messagePage');
+    document.getElementById("bgMusic").play();
+    typeMessage();
+}
+
+function openSongs() {
+    switchPage('songsPage');
+}
+
+/* typing */
+function playType() {
+    let sound = document.getElementById("typeSound");
+    sound.currentTime = 0;
+    sound.volume = 0.1;
+    sound.play();
+}
+
+function typeYours() {
+    let text = "yours truly";
+    let i = 0;
+    let el = document.getElementById("typedYours");
+    el.innerHTML = "";
+
+    let interval = setInterval(() => {
+        el.innerHTML += text[i];
+        playType();
+        i++;
+        if (i >= text.length) clearInterval(interval);
+    }, 70);
+}
+
+function typeMessage() {
+let text = `it was always a yes
+“To be loved is to be known.”
+
+It was something I used to hear a lot. I thought it was funny—because if to be loved means to be known, then no one loves me.
+
+Or maybe someone does, just not enough to bother knowing every single little detail about me.
+
+But who am I to blame? It’s all on me. I’m afraid of showing who I really am. I am afraid of judgement, of being someone that doesn’t fit their narrative. I am afraid of being myself, to say the least, because I know I am not the person they want me to be.
+
+Not a day in my life did I not try to please anyone—whether it’s a friend, a family member, or even someone I don’t know. I would always find myself changing fractions of myself for other people to love me—especially if it’s guys.
+
+I’d like to blame it on my father, he never taught me how not to settle for less, hence why I keep looking for his love in other people. And yes, I end up hurt every single time.
+
+But when you came, it was all easy. I didn’t feel like having to push myself to be someone I knew I was not and I was never going to be. You made everything come easy, I don’t know how you do it. But, when you came, life became different; for the better.
+
+Tan, I really am lucky to have you. You show up, you listen, you explain, and you love me unconditionally—even during times I fail to make you feel the same. Maybe I did save the world in my past life, to deserve someone as caring, loving, and genuine as you.
+
+I really thought I’d never meet someone who is going to climb my wall, instead of making me break them. But you did. You came into my life the least I expected it, and I wouldn’t ask for anything more. 
+
+I said yes even before you asked me if you could court me; and that just shows how loved I felt by you. Tan, I hope you never get tired loving someone as complex as me.
+
+And now, it’s a yes again. I’d say yes everyday to you if I could.
+
+I may not be the best girlfriend out there but I know I’ll grow to be better for you. This love forever, Tan. It’s not just it might be you, it’s always and forever you.
+
+I will love you until the scientist finds the end of the world. Until the pulse of every being falls still. Until they find another breathing being in this galaxy outside this orbit.
+
+Because, in your eyes, Tan. I found the galaxy I’ve long been admiring from afar—thinking I would never reach it. Indeed, I don’t have to be the greatest astronomer to see the beauty of the universe, because they had all been resting quietly in you.
+
+Tristan Mathew, you will always be my tan(gi). I love you, boyfriend! To more days together—to infinity and beyond. Pinky swear?`;
+
+
+let i = 0;
+let el = document.getElementById("typedMessage");
+el.innerHTML = "";
+
+let interval = setInterval(() => {
+    el.innerHTML += text[i];
+    if(i % 3 === 0) playType(); // softer sound
+    i++;
+    if (i >= text.length) clearInterval(interval);
+}, 4);
+}
+
+/* hearts */
+function createHearts() {
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+    }
+}
+
+createHearts();
+
+</script>
+
+</body>
+</html>
